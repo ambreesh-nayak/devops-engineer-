@@ -1,0 +1,27 @@
+name: ansible-server-setup CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["projects/ansible-server-setup/**", ".github/workflows/ansible-server-setup.yml"]
+  pull_request:
+    paths: ["projects/ansible-server-setup/**", ".github/workflows/ansible-server-setup.yml"]
+
+defaults:
+  run:
+    working-directory: projects/ansible-server-setup
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install ansible-core ansible-lint
+      - run: ansible-galaxy collection install -r requirements.yml
+      - name: Syntax check
+        run: ansible-playbook site.yml --syntax-check
+      - name: ansible-lint
+        run: ansible-lint
