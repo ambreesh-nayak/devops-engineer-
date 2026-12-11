@@ -1,0 +1,31 @@
+name: terraform-aws-3tier CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["projects/terraform-aws-3tier/**", ".github/workflows/terraform-aws-3tier.yml"]
+  pull_request:
+    paths: ["projects/terraform-aws-3tier/**", ".github/workflows/terraform-aws-3tier.yml"]
+
+defaults:
+  run:
+    working-directory: projects/terraform-aws-3tier
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: hashicorp/setup-terraform@v3
+      - name: terraform fmt
+        run: terraform fmt -check -recursive
+      - name: terraform validate
+        working-directory: projects/terraform-aws-3tier/envs/dev
+        run: |
+          terraform init -backend=false
+          terraform validate
+      - uses: terraform-linters/setup-tflint@v4
+      - name: tflint
+        run: |
+          tflint --init
+          tflint --recursive --config "$PWD/.tflint.hcl"
