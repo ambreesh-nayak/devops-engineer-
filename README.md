@@ -1,3 +1,15 @@
+# 🚀 My DevOps Projects
+
+| Project | Tools |
+|---|---|
+| [devops-portfolio](projects/devops-portfolio/) | Docker, GitHub Actions, Trivy, Terraform (EKS), Helm, Argo CD, Prometheus/Grafana |
+| [k8s-microservices-kind](projects/k8s-microservices-kind/) | Kubernetes, Kind, Kustomize, NetworkPolicy, Jenkins |
+| [terraform-aws-3tier](projects/terraform-aws-3tier/) | Terraform modules: VPC, ALB, Auto Scaling, RDS |
+| [ansible-server-setup](projects/ansible-server-setup/) | Ansible roles, server hardening, monitoring agent |
+| [linux-automation](projects/linux-automation/) | Bash scripts, cron, ShellCheck |
+
+---
+
 
  
 # Visit this link to get Class History 
