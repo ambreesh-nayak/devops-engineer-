@@ -1,0 +1,27 @@
+name: k8s-microservices-kind CI
+
+on:
+  push:
+    branches: [main]
+    paths: ["projects/k8s-microservices-kind/**", ".github/workflows/k8s-microservices-kind.yml"]
+  pull_request:
+    paths: ["projects/k8s-microservices-kind/**", ".github/workflows/k8s-microservices-kind.yml"]
+
+defaults:
+  run:
+    working-directory: projects/k8s-microservices-kind
+
+jobs:
+  deploy-and-test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install kind
+        run: |
+          curl -fsSLo kind https://kind.sigs.k8s.io/dl/v0.24.0/kind-linux-amd64
+          chmod +x kind && sudo mv kind /usr/local/bin/kind
+      - name: Deploy to a Kind cluster and smoke test
+        run: ./deploy.sh
+      - name: Show cluster state
+        if: always()
+        run: kubectl -n k8s-demo get all,pvc,networkpolicy
